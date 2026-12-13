@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using MVC_Basic_2.Services;
 using MVC_Basic_2.Data;
 
 
@@ -12,6 +13,10 @@ namespace MVC_Basic_2
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IProductService, ProductService>();
+
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
+
             builder.Services.AddDbContext<MVCBasic2_DbContext>(
                 option => option.UseSqlServer(connectionString));
             var app = builder.Build();

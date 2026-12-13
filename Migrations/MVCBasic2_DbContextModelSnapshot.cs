@@ -15,7 +15,7 @@ partial class MVCBasic2_DbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261211134500_Init";
+    public override string LastMigrationId => "20261212212045_UniqueCustomerEmail";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -40,13 +40,16 @@ partial class MVCBasic2_DbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Email")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(450)");
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("Email")
+                    .IsUnique();
 
                 b.ToTable("customers");
             });
@@ -61,15 +64,16 @@ partial class MVCBasic2_DbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                b.Property<string>("Price")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(18,2)");
 
                 b.HasKey("Id");
 

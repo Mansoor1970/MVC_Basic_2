@@ -7,7 +7,8 @@ namespace MVC_Basic_2.Services
         List<Customer> GetAll();
 
         Customer? GetById(int id);
-
+        // Check whether the email address already exists.
+        bool EmailExists(string email);
         void Create(Customer newCustomer);
 
         void Update(Customer existingCustomer);

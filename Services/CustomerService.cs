@@ -19,6 +19,11 @@ namespace MVC_Basic_2.Services
                 .ToList();
         }
 
+        // Check whether the email address already exists in the database.
+        public bool EmailExists(string email)
+        {
+            return _context.customers.Any(c => c.Email == email);
+        }
         public Customer? GetById(int id)
         {
             return _context.customers.Find(id);
@@ -32,10 +37,17 @@ namespace MVC_Basic_2.Services
 
         public void Update(Customer existingCustomer)
         {
-            _context.customers.Update(existingCustomer);
-            _context.SaveChanges();
-        }
+            var customer = _context.customers.Find(existingCustomer.Id);
 
+            if (customer != null)
+            {
+                customer.Name = existingCustomer.Name;
+                customer.Email = existingCustomer.Email;
+                customer.City = existingCustomer.City;
+
+                _context.SaveChanges();
+            }
+        }
         public void Delete(Customer delCustomer)
         {
             _context.customers.Remove(delCustomer);
