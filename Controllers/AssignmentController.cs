@@ -155,7 +155,7 @@ namespace MVC_Basic_2.Controllers
                 {
                     _customerService.Create(customer);
 
-                    return RedirectToAction("Index");
+                    return RedirectToAction("DetailsCustomer", new {id = customer.Id});
                 }
             }
 

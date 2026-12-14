@@ -14,7 +14,7 @@ namespace MVC_Basic_2.Models
         [StringLength(200)]
         public string Description { get; set; } = "";
 
-        [Range(1, 100000 ,ErrorMessage = "Price must be between 1 and 100000.")]
+        [Range(typeof(decimal), "1", "100000" ,ErrorMessage = "Price must be between 1 and 100000.")]
         public decimal Price { get; set; } 
     }
 }

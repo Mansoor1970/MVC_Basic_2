@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Localization;
 using MVC_Basic_2.Services;
 using MVC_Basic_2.Data;
 
@@ -20,6 +21,9 @@ namespace MVC_Basic_2
             builder.Services.AddDbContext<MVCBasic2_DbContext>(
                 option => option.UseSqlServer(connectionString));
             var app = builder.Build();
+            app.UseRequestLocalization
+                (new RequestLocalizationOptions().SetDefaultCulture("en-US").
+                AddSupportedCultures("en-US").AddSupportedUICultures("en-US"));
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
